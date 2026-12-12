@@ -1,0 +1,433 @@
+
+/* =========================================================
+   GYM OS — APPLICATION LAYOUT
+   Apple Liquid Glass Inspired
+========================================================= */
+
+/* ==================== WORKSPACE ==================== */
+
+.app-shell {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: var(--layout-gap);
+  gap: var(--layout-gap);
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(0, 122, 255, 0.055),
+      transparent 38%
+    ),
+    var(--background);
+}
+
+/* ==================== MAIN WORKSPACE ==================== */
+
+.app-main {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  flex: 1 1 0%;
+  min-width: 0;
+
+  min-height: calc(
+    100dvh - var(--layout-gap) * 2
+  );
+
+  gap: 0;
+}
+
+.app-content {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  padding: 26px 8px 30px;
+}
+
+/* ==================== PAGE CONTAINER ==================== */
+
+.workspace-content {
+  width: 100%;
+  min-width: 0;
+  max-width: 1800px;
+
+  margin-inline: auto;
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+
+.gym-skip-link {
+  position: fixed;
+
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+
+  padding: 12px 20px;
+
+  color: #ffffff;
+  background: var(--primary-action);
+
+  border-radius: var(--radius-md);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+/* ==================== MOBILE NAVIGATION ==================== */
+
+.gym-mobile-nav {
+  display: none;
+}
+
+.gym-mobile-nav-item {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 3px;
+
+  min-width: 0;
+  min-height: 54px;
+
+  padding: 4px 2px;
+
+  color: var(--text-muted);
+
+  border-radius: 16px;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  transition:
+    color var(--transition),
+    background var(--transition),
+    transform var(--transition-fast);
+
+  span {
+    display: block;
+
+    width: 100%;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &--active {
+    color: var(--primary-action);
+    font-weight: 650;
+
+    .gym-mobile-nav-icon {
+      background: var(--primary-soft);
+    }
+  }
+}
+
+.gym-mobile-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 30px;
+
+  border-radius: 12px;
+
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+/* ==================== LARGE DESKTOP ==================== */
+
+@media (min-width: 1600px) {
+  .app-shell {
+    --layout-gap: 24px;
+  }
+
+  .app-content {
+    padding: 32px 16px;
+  }
+}
+
+/* ==================== DESKTOP ==================== */
+
+@media (max-width: 1280px) {
+  .app-content {
+    padding: 24px 4px;
+  }
+}
+
+/* ==================== TABLET ==================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .app-shell {
+    --sidebar-width: 220px;
+    --layout-gap: 12px;
+  }
+
+  .app-content {
+    padding: 20px 4px;
+  }
+}
+
+/* ==================== MOBILE ==================== */
+
+@media (max-width: 768px) {
+  .app-shell {
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 10px;
+    padding: 10px;
+
+    min-height: 100dvh;
+
+    background: var(--background);
+  }
+
+  .app-shell > .sidebar {
+    z-index: 60;
+  }
+
+  .app-main {
+    flex: 1 1 auto;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    padding-bottom: calc(
+      92px + env(safe-area-inset-bottom, 0px)
+    );
+  }
+
+  .app-content {
+    padding: 20px 4px 16px;
+  }
+
+  .workspace-content {
+    max-width: 100%;
+  }
+
+  .gym-mobile-nav {
+    position: fixed;
+
+    left: 12px;
+    right: 12px;
+
+    bottom: calc(
+      10px + env(safe-area-inset-bottom, 0px)
+    );
+
+    z-index: 55;
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(5, minmax(0, 1fr));
+
+    align-items: center;
+
+    gap: 2px;
+
+    width: auto;
+    max-width: 540px;
+
+    margin-inline: auto;
+    padding: 8px;
+
+    background: var(--glass-strong);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+
+    box-shadow:
+      var(--shadow-lg),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  @supports (
+    (backdrop-filter: blur(1px)) or
+    (-webkit-backdrop-filter: blur(1px))
+  ) {
+    .gym-mobile-nav {
+      background: var(--glass);
+
+      backdrop-filter:
+        blur(28px) saturate(180%);
+
+      -webkit-backdrop-filter:
+        blur(28px) saturate(180%);
+    }
+  }
+
+  /* Hide quick navigation when the main menu is open */
+
+  .app-shell > .sidebar--mobile-open
+    ~ .app-main .gym-mobile-nav {
+    display: none;
+  }
+}
+
+/* ==================== SMALL MOBILE ==================== */
+
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .app-content {
+    padding: 18px 2px 12px;
+  }
+
+  .gym-mobile-nav {
+    left: 8px;
+    right: 8px;
+
+    gap: 0;
+    padding: 6px;
+
+    border-radius: 22px;
+  }
+
+  .gym-mobile-nav-item {
+    min-height: 52px;
+
+    padding-inline: 1px;
+
+    font-size: 9px;
+  }
+
+  .gym-mobile-nav-icon {
+    width: 38px;
+    height: 28px;
+  }
+}
+
+/* ==================== EXTRA SMALL MOBILE ==================== */
+
+@media (max-width: 360px) {
+  .gym-mobile-nav {
+    padding: 4px;
+  }
+
+  .gym-mobile-nav-item {
+    font-size: 9px;
+  }
+
+  .gym-mobile-nav-icon {
+    width: 34px;
+  }
+}
+
+/* ==================== LANDSCAPE MOBILE ==================== */
+
+@media (max-width: 768px) and (max-height: 450px) {
+  .app-shell > .sidebar {
+    position: relative;
+    top: auto;
+  }
+
+  .gym-mobile-nav {
+    position: static;
+
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .app-main {
+    padding-bottom: 0;
+  }
+}
+
+/* ==================== DARK MODE READY ==================== */
+
+[data-theme="dark"] {
+  .app-shell {
+    background:
+      radial-gradient(
+        ellipse at 100% 0%,
+        rgba(10, 132, 255, 0.06),
+        transparent 38%
+      ),
+      var(--background);
+  }
+
+  .gym-mobile-nav {
+    border-color: var(--border);
+  }
+
+  .gym-mobile-nav-item--active {
+    color: var(--primary);
+  }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .gym-mobile-nav,
+  .gym-mobile-nav-item,
+  .gym-mobile-nav-icon {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ==================== PRINT ==================== */
+
+@media print {
+  .app-shell {
+    display: block;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .sidebar,
+  .gym-header,
+  .gym-mobile-nav,
+  .gym-skip-link {
+    display: none !important;
+  }
+
+  .app-main,
+  .app-content {
+    display: block;
+
+    width: 100%;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+  }
+}

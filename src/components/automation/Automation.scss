@@ -1,0 +1,240 @@
+/* =========================================================
+   GYM OS — SMART AUTOMATION
+========================================================= */
+
+.gym-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gym-auto-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  min-width: 0;
+  padding: 17px;
+
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+
+  transition:
+    transform var(--transition),
+    border-color var(--transition);
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-glow);
+  }
+}
+
+.gym-auto-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gym-auto-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  color: var(--ops-color);
+  background: var(--ops-bg);
+
+  border-radius: 13px;
+}
+
+.gym-auto-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  strong {
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  span {
+    color: var(--text-muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.gym-auto-message {
+  flex: 1;
+
+  padding: 14px;
+
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: 13px;
+
+  > span {
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+  }
+
+  p {
+    margin-top: 8px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+    user-select: text;
+  }
+}
+
+.gym-auto-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin-top: auto;
+
+  > .btn {
+    flex: 1 1 auto;
+    min-height: 42px;
+    font-size: 11px;
+  }
+}
+
+.gym-auto-whatsapp {
+  color: var(--success-text);
+  background: var(--success-soft);
+  border: 1px solid var(--border-light);
+
+  &:hover {
+    color: #fff;
+    background: #237a36;
+  }
+}
+
+.gym-auto-birthday {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr)
+    auto;
+
+  align-items: start;
+  gap: 14px;
+
+  > .btn {
+    min-height: 44px;
+    margin-top: 22px;
+  }
+}
+
+.gym-auto-birthday + .gym-ops-error {
+  margin-top: 12px;
+}
+
+.gym-auto-history {
+  display: flex;
+  flex-direction: column;
+}
+
+.gym-auto-history-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-light);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  > svg {
+    color: var(--success-text);
+    flex-shrink: 0;
+  }
+
+  > div {
+    flex: 1;
+    min-width: 0;
+
+    strong,
+    span {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    strong {
+      font-size: 13px;
+    }
+
+    span {
+      margin-top: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@container gym-operations (max-width: 1050px) {
+  .gym-auto-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container gym-operations (max-width: 650px) {
+  .gym-auto-grid,
+  .gym-auto-birthday {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gym-auto-birthday > .btn {
+    margin-top: 0;
+    width: 100%;
+  }
+
+  .gym-auto-card {
+    padding: 14px;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 1280px) {
+    .gym-auto-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .gym-auto-grid,
+    .gym-auto-birthday {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gym-auto-birthday > .btn {
+      margin-top: 0;
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  .gym-auto-actions > .btn {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gym-auto-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,492 @@
+/* =========================================================
+   GYM OS — MEMBERSHIP MANAGEMENT
+   Premium Apple Liquid Glass
+========================================================= */
+
+.gym-subscriptions {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  width: 100%;
+  min-width: 0;
+
+  container: gym-subscriptions / inline-size;
+}
+
+/* ==================== HEADING ==================== */
+
+.gym-sub-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  h1 {
+    margin-top: 6px;
+    font-size: clamp(24px, 3vw, 34px);
+    letter-spacing: -0.05em;
+  }
+
+  p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  > .btn {
+    min-height: 44px;
+    flex-shrink: 0;
+  }
+}
+
+.gym-sub-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+
+  &::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+
+    background: var(--primary);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--primary-soft);
+  }
+}
+
+/* ==================== STAT CARDS ==================== */
+
+.gym-sub-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gym-sub-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+
+  min-width: 0;
+  min-height: 120px;
+  padding: 17px;
+
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+
+  > svg {
+    color: var(--primary-action);
+    margin-bottom: 4px;
+  }
+
+  > span {
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  > strong {
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==================== TOOLBAR ==================== */
+
+.gym-sub-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  > .search-box {
+    flex: 1;
+    min-width: 0;
+  }
+
+  > .form-select {
+    width: 180px;
+    flex-shrink: 0;
+  }
+}
+
+/* ==================== PLAN GRID ==================== */
+
+.gym-plan-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.gym-plan-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+  padding: 22px;
+
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  h2 {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.gym-plan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gym-plan-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  color: var(--primary-action);
+  background: var(--primary-soft);
+
+  border-radius: 15px;
+}
+
+.gym-plan-premium {
+  .gym-plan-icon {
+    color: var(--purple-text);
+    background: var(--purple-soft);
+  }
+}
+
+.gym-plan-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  strong {
+    font-size: clamp(24px, 3vw, 34px);
+    letter-spacing: -0.055em;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+}
+
+.gym-plan-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 15px 0;
+
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  svg {
+    color: var(--text-muted);
+  }
+}
+
+.gym-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: auto;
+
+  > .btn {
+    flex: 1;
+    min-height: 44px;
+  }
+}
+
+/* ==================== PLAN EDITOR ==================== */
+
+.gym-sub-editor {
+  min-width: 0;
+  padding: 22px;
+
+  background: var(--surface);
+  border: 1px solid var(--primary-glow);
+  border-radius: 22px;
+
+  box-shadow: var(--shadow-sm);
+  animation: page-enter 250ms var(--ease);
+}
+
+.gym-sub-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+
+  margin-bottom: 20px;
+
+  h2 {
+    font-size: 20px;
+  }
+
+  p {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  > .icon-btn {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.gym-sub-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gym-sub-form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+.gym-sub-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+
+  > .btn {
+    min-height: 44px;
+  }
+}
+
+/* ==================== FEEDBACK ==================== */
+
+.gym-sub-error,
+.gym-sub-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 13px 15px;
+  border-radius: 13px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  overflow-wrap: anywhere;
+}
+
+.gym-sub-error {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.gym-sub-success {
+  color: var(--success-text);
+  background: var(--success-soft);
+
+  > button {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+    margin-left: auto;
+
+    color: inherit;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+  }
+}
+
+.gym-sub-loading {
+  height: 300px;
+  border-radius: 22px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@container gym-subscriptions (max-width: 950px) {
+  .gym-plan-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container gym-subscriptions (max-width: 760px) {
+  .gym-sub-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .gym-sub-form-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container gym-subscriptions (max-width: 560px) {
+  .gym-sub-heading {
+    align-items: flex-start;
+    flex-direction: column;
+
+    > .btn {
+      width: 100%;
+    }
+  }
+
+  .gym-plan-grid,
+  .gym-sub-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gym-plan-card,
+  .gym-sub-editor {
+    padding: 16px;
+    border-radius: 19px;
+  }
+
+  .gym-sub-stat {
+    min-height: 110px;
+    padding: 13px;
+  }
+
+  .gym-sub-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+
+    > .form-select {
+      width: 100%;
+    }
+  }
+
+  .gym-sub-form-actions > .btn {
+    flex: 1;
+  }
+}
+
+@container gym-subscriptions (max-width: 345px) {
+  .gym-sub-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==================== BROWSER FALLBACK ==================== */
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 1280px) {
+    .gym-plan-grid,
+    .gym-sub-stats,
+    .gym-sub-form-grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .gym-plan-grid,
+    .gym-sub-form-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gym-sub-heading,
+    .gym-sub-toolbar {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .gym-sub-toolbar > .form-select {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .gym-sub-stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .gym-subscriptions {
+    gap: 14px;
+  }
+}
+
+@media (pointer: coarse) {
+  .gym-sub-success > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gym-subscriptions *,
+  .gym-subscriptions *::before,
+  .gym-subscriptions *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,178 @@
+/* =========================================================
+   GYM OS — BUSINESS REPORTS
+========================================================= */
+
+.gym-report-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gym-report-extra {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gym-report-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gym-report-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-bottom: 22px;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+
+  i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+
+    &.income {
+      background: var(--primary);
+    }
+
+    &.expense {
+      background: var(--warning);
+    }
+  }
+}
+
+.gym-report-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gym-report-month-row {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+
+  > strong {
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+}
+
+.gym-report-month-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  > div {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(85px, auto);
+
+    align-items: center;
+    gap: 12px;
+  }
+
+  span {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  progress {
+    appearance: none;
+
+    width: 100%;
+    height: 12px;
+
+    overflow: hidden;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: var(--surface-secondary);
+
+    &::-webkit-progress-bar {
+      background: var(--surface-secondary);
+      border-radius: 6px;
+    }
+
+    &::-webkit-progress-value {
+      background: var(--bar-color);
+      border-radius: 6px;
+    }
+
+    &::-moz-progress-bar {
+      background: var(--bar-color);
+      border-radius: 6px;
+    }
+
+    &.income {
+      --bar-color: var(--primary);
+    }
+
+    &.expense {
+      --bar-color: var(--warning);
+    }
+  }
+}
+
+@container gym-operations (max-width: 750px) {
+  .gym-report-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container gym-operations (max-width: 550px) {
+  .gym-report-extra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gym-report-month-row {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .gym-report-month-bars {
+    > div {
+      grid-template-columns: minmax(0, 1fr) 85px;
+      gap: 8px;
+    }
+
+    span {
+      font-size: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    progress {
+      height: 9px;
+    }
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 1024px) {
+    .gym-report-panels {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .gym-report-extra {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

@@ -1,0 +1,340 @@
+/* =========================================================
+   GYM OS — RENEWAL CENTER
+========================================================= */
+
+.gym-renew-stat {
+  cursor: pointer;
+
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+
+  &:hover,
+  &.is-active {
+    border-color: var(--primary-glow);
+    box-shadow: var(--shadow-md);
+  }
+
+  &.is-active {
+    background: var(--primary-soft);
+  }
+}
+
+/* ==================== RENEWAL GRID ==================== */
+
+.gym-renew-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+.gym-renew-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  min-width: 0;
+  padding: 18px;
+
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: 22px;
+
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  > .btn {
+    margin-top: auto;
+    min-height: 44px;
+  }
+}
+
+/* ==================== MEMBER IDENTITY ==================== */
+
+.gym-renew-person {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+
+    strong,
+    span {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    strong {
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    span {
+      margin-top: 3px;
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+  }
+}
+
+.gym-renew-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  color: var(--primary-action);
+  background: var(--primary-soft);
+
+  border-radius: 12px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ==================== MEMBERSHIP DETAILS ==================== */
+
+.gym-renew-card-details {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+
+  padding: 15px 0;
+
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+
+  > div {
+    min-width: 0;
+  }
+
+  span,
+  strong {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    color: var(--text-muted);
+    font-size: 10px;
+  }
+
+  strong {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+/* ==================== SCHEDULED RENEWAL ==================== */
+
+.gym-renew-scheduled {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px;
+  margin-top: auto;
+
+  color: var(--success-text);
+  background: var(--success-soft);
+  border-radius: 12px;
+
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  strong,
+  span {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    font-size: 11px;
+    font-weight: 650;
+  }
+
+  span {
+    margin-top: 4px;
+    font-size: 10px;
+  }
+}
+
+/* ==================== RENEWAL PERIOD ==================== */
+
+.gym-renew-period {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+
+  padding: 16px;
+
+  color: var(--primary-action);
+  background: var(--primary-soft);
+  border-radius: 15px;
+
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  span,
+  strong {
+    display: block;
+  }
+
+  span {
+    font-size: 11px;
+  }
+
+  strong {
+    margin-top: 5px;
+    font-size: 15px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==================== PAYMENT SUMMARY ==================== */
+
+.gym-renew-fees {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+  padding: 16px;
+
+  background: var(--surface-secondary);
+  border-radius: 15px;
+
+  > div {
+    min-width: 0;
+  }
+
+  span,
+  strong {
+    display: block;
+  }
+
+  span {
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+
+  strong {
+    margin-top: 5px;
+    font-size: 18px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.gym-renew-result-count {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@container gym-subscriptions (max-width: 950px) {
+  .gym-renew-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container gym-subscriptions (max-width: 760px) {
+  .gym-renew-fees {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container gym-subscriptions (max-width: 560px) {
+  .gym-renew-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gym-renew-card {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .gym-renew-period {
+    padding: 13px;
+
+    strong {
+      font-size: 13px;
+    }
+  }
+
+  .gym-renew-fees {
+    padding: 13px;
+
+    strong {
+      font-size: 16px;
+    }
+  }
+}
+
+@container gym-subscriptions (max-width: 345px) {
+  .gym-renew-fees {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gym-renew-period {
+    flex-wrap: wrap;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 1280px) {
+    .gym-renew-grid,
+    .gym-renew-fees {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .gym-renew-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gym-renew-card,
+  .gym-renew-stat {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,1181 @@
+
+/* =========================================================
+   GYM OS — MEMBER MANAGEMENT
+   Premium Apple Liquid Glass UI
+========================================================= */
+
+.gym-members {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+
+  container: gym-members / inline-size;
+}
+
+/* ==================== PAGE HEADING ==================== */
+
+.gym-members-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  h1 {
+    margin-top: 6px;
+
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+
+  p {
+    margin-top: 5px;
+
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  > .btn {
+    flex-shrink: 0;
+    min-height: 44px;
+  }
+}
+
+.gym-members-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--text-muted);
+
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+
+  &::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    background: var(--primary);
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 4px var(--primary-soft);
+  }
+}
+
+/* ==================== SEMANTIC COLORS ==================== */
+
+.gym-members {
+  .tone-blue {
+    --member-color: var(--primary-action);
+    --member-bg: var(--primary-soft);
+  }
+
+  .tone-green {
+    --member-color: var(--success-text);
+    --member-bg: var(--success-soft);
+  }
+
+  .tone-red {
+    --member-color: var(--danger-text);
+    --member-bg: var(--danger-soft);
+  }
+
+  .tone-orange {
+    --member-color: var(--warning-text);
+    --member-bg: var(--warning-soft);
+  }
+}
+
+/* ==================== STATISTICS ==================== */
+
+.gym-member-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.gym-member-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  min-height: 132px;
+
+  padding: 16px;
+
+  color: var(--text-primary);
+  background: var(--surface);
+
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+
+  box-shadow: var(--shadow-sm);
+
+  text-align: left;
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--member-bg);
+    box-shadow: var(--shadow-md);
+  }
+
+  > span {
+    margin-top: 12px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  > strong {
+    margin-top: 4px;
+
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+  }
+}
+
+.gym-member-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  color: var(--member-color);
+  background: var(--member-bg);
+
+  border-radius: 12px;
+}
+
+/* ==================== DIRECTORY ==================== */
+
+.gym-member-directory {
+  min-width: 0;
+
+  padding: 20px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+
+  box-shadow: var(--shadow-sm);
+}
+
+.gym-member-directory-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 18px;
+
+  h2 {
+    font-size: 19px;
+    font-weight: 650;
+  }
+
+  p {
+    margin-top: 4px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+}
+
+/* ==================== SEARCH AND FILTERS ==================== */
+
+.gym-member-toolbar {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+  margin-bottom: 20px;
+
+  > .search-box {
+    flex: 1;
+    min-width: 0;
+  }
+
+  > .form-select {
+    width: 175px;
+    min-height: 44px;
+    flex-shrink: 0;
+  }
+}
+
+.gym-member-clear-search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  flex-shrink: 0;
+
+  color: var(--text-muted);
+  background: transparent;
+
+  border: none;
+  border-radius: 8px;
+
+  &:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+}
+
+/* ==================== MEMBER TABLE ==================== */
+
+.gym-member-table-wrap {
+  width: 100%;
+  max-width: 100%;
+
+  overflow-x: auto;
+
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+}
+
+.gym-member-table {
+  width: 100%;
+  min-width: 760px;
+
+  th {
+    padding: 13px 12px;
+    font-size: 10px;
+  }
+
+  td {
+    padding: 13px 12px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  td:last-child,
+  th:last-child {
+    text-align: right;
+  }
+}
+
+.gym-member-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+
+  > div:last-child {
+    min-width: 0;
+  }
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    color: var(--text-primary);
+
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  span {
+    margin-top: 3px;
+
+    color: var(--text-muted);
+    font-size: 10px;
+  }
+}
+
+.gym-member-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  color: var(--primary-action);
+  background: var(--primary-soft);
+
+  border-radius: 12px;
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.gym-member-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+
+    border-radius: 10px;
+  }
+}
+
+/* ==================== MOBILE MEMBER CARDS ==================== */
+
+.gym-member-mobile-list {
+  display: none;
+}
+
+.gym-member-mobile-card {
+  min-width: 0;
+
+  padding: 14px;
+
+  background: var(--surface-secondary);
+
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+}
+
+.gym-member-mobile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.gym-member-mobile-details {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+
+  padding: 14px 0;
+
+  > div {
+    min-width: 0;
+  }
+
+  span,
+  strong {
+    display: block;
+
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+
+  strong {
+    margin-top: 4px;
+
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+.gym-member-mobile-actions {
+  display: flex;
+  gap: 8px;
+
+  > button {
+    flex: 1;
+    min-height: 44px;
+  }
+}
+
+/* ==================== PAGINATION ==================== */
+
+.gym-member-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  padding-top: 18px;
+
+  color: var(--text-muted);
+  font-size: 11px;
+
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+
+    border-radius: 10px;
+  }
+}
+
+/* ==================== NATIVE DIALOG ==================== */
+
+.gym-member-dialog {
+  position: fixed;
+  inset: 0;
+
+  width: min(680px, calc(100% - 32px));
+  max-width: none;
+
+  max-height: calc(100dvh - 32px);
+
+  margin: auto;
+  padding: 24px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  color: var(--text-primary);
+  background: var(--glass-strong);
+
+  border: 1px solid var(--glass-border);
+  border-radius: 26px;
+
+  box-shadow: var(--shadow-lg);
+
+  &[open] {
+    animation: modal-enter 250ms var(--ease);
+  }
+
+  &::backdrop {
+    background: rgba(10, 15, 25, 0.35);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+.gym-member-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+
+  border-bottom: 1px solid var(--border);
+
+  h2 {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    margin-top: 6px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  > button {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ==================== MEMBER FORM ==================== */
+
+.gym-member-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gym-member-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  h3 {
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .form-grid {
+    gap: 12px;
+  }
+
+  .form-input,
+  .form-select {
+    min-height: 46px;
+  }
+}
+
+.gym-member-full-field {
+  grid-column: 1 / -1;
+}
+
+/* ==================== EXPIRY PREVIEW ==================== */
+
+.gym-member-expiry-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px 14px;
+
+  color: var(--primary-action);
+  background: var(--primary-soft);
+
+  border-radius: 13px;
+
+  span,
+  strong {
+    display: block;
+  }
+
+  span {
+    font-size: 11px;
+  }
+
+  strong {
+    margin-top: 3px;
+
+    font-size: 13px;
+    font-weight: 650;
+  }
+}
+
+/* ==================== PAYMENT SUMMARY ==================== */
+
+.gym-member-fee-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+
+  padding: 16px;
+
+  background: var(--surface-secondary);
+  border-radius: 15px;
+
+  > div {
+    min-width: 0;
+  }
+
+  span,
+  strong {
+    display: block;
+  }
+
+  span {
+    color: var(--text-muted);
+    font-size: 10px;
+  }
+
+  strong {
+    margin-top: 5px;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==================== DIALOG FOOTER ==================== */
+
+.gym-member-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  padding-top: 18px;
+
+  border-top: 1px solid var(--border);
+
+  .btn {
+    min-height: 44px;
+  }
+}
+
+/* ==================== MEMBER PROFILE ==================== */
+
+.gym-member-profile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gym-member-profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 18px;
+
+  background: var(--primary-soft);
+
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+
+  > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  h2 {
+    margin-bottom: 7px;
+
+    font-size: 21px;
+    overflow-wrap: anywhere;
+  }
+
+  > button {
+    flex-shrink: 0;
+  }
+}
+
+.gym-member-profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  flex-shrink: 0;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #58aaff,
+    #007aff,
+    #0058d6
+  );
+
+  border-radius: 18px;
+
+  box-shadow: 0 6px 16px var(--primary-glow);
+
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* ==================== PROFILE INFORMATION ==================== */
+
+.gym-member-profile-info {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+
+    min-width: 0;
+    padding: 14px;
+
+    background: var(--surface-secondary);
+    border-radius: 13px;
+  }
+
+  svg {
+    margin-bottom: 4px;
+    color: var(--primary);
+  }
+
+  span {
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+
+  strong {
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==================== MEMBER HISTORY ==================== */
+
+.gym-member-history {
+  min-width: 0;
+
+  padding: 16px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  h3 {
+    margin-bottom: 12px;
+
+    font-size: 15px;
+    font-weight: 650;
+  }
+
+  > p {
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+}
+
+.gym-member-history-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid var(--border-light);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  > div {
+    flex: 1;
+    min-width: 0;
+
+    strong,
+    span {
+      display: block;
+    }
+
+    strong {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    span {
+      margin-top: 4px;
+
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+  }
+
+  > strong {
+    flex-shrink: 0;
+
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  > svg {
+    color: var(--primary);
+  }
+}
+
+/* ==================== VALIDATION ERRORS ==================== */
+
+.gym-member-error {
+  padding: 12px 14px;
+
+  color: var(--danger-text);
+  background: var(--danger-soft);
+
+  border: 1px solid var(--danger);
+  border-radius: 12px;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==================== ARCHIVE CONFIRMATION ==================== */
+
+.gym-member-archive-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  padding: 14px;
+
+  background: var(--warning-soft);
+  border-radius: 14px;
+
+  p {
+    flex-basis: 100%;
+
+    color: var(--warning-text);
+    font-size: 12px;
+  }
+}
+
+/* ==================== SUCCESS TOAST ==================== */
+
+.gym-member-toast {
+  position: fixed;
+
+  top: 24px;
+  right: 24px;
+  z-index: var(--z-toast);
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: max-content;
+  max-width: calc(100% - 32px);
+
+  padding: 14px 16px;
+
+  color: var(--text-primary);
+  background: var(--glass-strong);
+
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+
+  box-shadow: var(--shadow-lg);
+
+  animation: toast-enter 250ms var(--ease);
+
+  > svg {
+    color: var(--success-text);
+  }
+
+  > span {
+    flex: 1;
+    min-width: 0;
+
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    color: var(--text-muted);
+    background: transparent;
+
+    border: none;
+    border-radius: 9px;
+
+    &:hover {
+      background: var(--surface-hover);
+    }
+  }
+}
+
+.gym-members-loading {
+  height: 360px;
+  border-radius: 24px;
+}
+
+/* =========================================================
+   RESPONSIVE CONTAINER QUERIES
+========================================================= */
+
+@container gym-members (max-width: 900px) {
+  .gym-member-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .gym-member-table-wrap {
+    display: none;
+  }
+
+  .gym-member-mobile-list {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+}
+
+@container gym-members (max-width: 600px) {
+  .gym-members-heading {
+    align-items: flex-start;
+    flex-direction: column;
+
+    > .btn {
+      width: 100%;
+    }
+  }
+
+  .gym-member-directory {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .gym-member-mobile-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gym-member-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+
+    > .form-select {
+      width: 100%;
+    }
+  }
+
+  .gym-member-stat {
+    min-height: 120px;
+    padding: 13px;
+  }
+
+  .gym-member-stat > strong {
+    font-size: 23px;
+  }
+
+  .gym-member-pagination {
+    justify-content: center;
+  }
+}
+
+@container gym-members (max-width: 345px) {
+  .gym-member-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gym-member-stat {
+    min-height: 112px;
+  }
+
+  .gym-member-mobile-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==================== BROWSER FALLBACK ==================== */
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 1280px) {
+    .gym-member-stats {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .gym-member-table-wrap {
+      display: none;
+    }
+
+    .gym-member-mobile-list {
+      display: grid;
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .gym-members-heading,
+    .gym-member-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .gym-member-toolbar > .form-select {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .gym-member-stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* ==================== MOBILE DIALOG ==================== */
+
+@media (max-width: 768px) {
+  .gym-members {
+    gap: 15px;
+  }
+
+  .gym-member-dialog {
+    inset: auto 0 0;
+
+    width: 100%;
+    max-width: 100%;
+
+    max-height: 92dvh;
+
+    margin: 0;
+
+    padding: 20px;
+    padding-bottom: calc(
+      20px + env(safe-area-inset-bottom, 0px)
+    );
+
+    border-radius: 26px 26px 0 0;
+  }
+
+  .gym-member-dialog-header {
+    h2 {
+      font-size: 21px;
+    }
+  }
+
+  .gym-member-form-section .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gym-member-fee-summary {
+    grid-template-columns: minmax(0, 1fr);
+
+    > div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    strong {
+      margin-top: 0;
+      font-size: 15px;
+      text-align: right;
+    }
+  }
+
+  .gym-member-dialog-footer {
+    > .btn {
+      flex: 1;
+    }
+  }
+
+  .gym-member-toast {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+
+    width: auto;
+    max-width: none;
+  }
+
+  .gym-member-pagination .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gym-member-dialog {
+    padding: 16px;
+
+    padding-bottom: calc(
+      16px + env(safe-area-inset-bottom, 0px)
+    );
+  }
+
+  .gym-member-profile-hero {
+    padding: 12px;
+
+    h2 {
+      font-size: 17px;
+    }
+  }
+
+  .gym-member-profile-avatar {
+    width: 44px;
+    height: 44px;
+
+    font-size: 16px;
+  }
+
+  .gym-member-profile-info {
+    gap: 8px;
+
+    > div {
+      padding: 10px;
+    }
+  }
+
+  .gym-member-history {
+    padding: 12px;
+  }
+
+  .gym-member-dialog-footer {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==================== TOUCH DEVICES ==================== */
+
+@media (pointer: coarse) {
+  .gym-member-actions .icon-btn,
+  .gym-member-clear-search,
+  .gym-member-pagination .icon-btn,
+  .gym-member-toast > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .gym-members *,
+  .gym-member-dialog,
+  .gym-member-dialog *,
+  .gym-member-toast {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   END — MEMBER MANAGEMENT
+========================================================= */

@@ -1,0 +1,359 @@
+
+/* =========================================================
+   GYM OS — PREMIUM INVOICES
+========================================================= */
+
+.gym-invoice-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+
+  padding: 22px;
+
+  background: linear-gradient(
+    115deg,
+    var(--surface),
+    var(--primary-soft)
+  );
+
+  border: 1px solid var(--border-light);
+  border-radius: 22px;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+
+    &:not(:last-child) {
+      padding-right: 14px;
+      border-right: 1px solid var(--border);
+    }
+
+    > strong {
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+
+      overflow-wrap: anywhere;
+    }
+
+    > span {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+  }
+
+  .gym-invoice-summary-label {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+/* ==================== PANEL HEADER ==================== */
+
+.gym-invoice-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 18px;
+
+  h2 {
+    font-size: 19px;
+    font-weight: 650;
+  }
+
+  p {
+    margin-top: 4px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  > svg {
+    color: var(--primary-action);
+  }
+}
+
+/* ==================== INVOICE GRID ==================== */
+
+.gym-invoice-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+.gym-invoice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  min-width: 0;
+
+  padding: 18px;
+
+  background: var(--surface-secondary);
+
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  > .btn {
+    margin-top: auto;
+    min-height: 44px;
+  }
+}
+
+.gym-invoice-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gym-invoice-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  color: var(--primary-action);
+  background: var(--primary-soft);
+
+  border-radius: 13px;
+}
+
+/* ==================== REFERENCE ==================== */
+
+.gym-invoice-reference {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+
+  span {
+    color: var(--text-muted);
+    font-size: 10px;
+  }
+
+  strong {
+    color: var(--text-secondary);
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+  }
+}
+
+.gym-invoice-period {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+
+  strong {
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  span {
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+}
+
+/* ==================== AMOUNTS ==================== */
+
+.gym-invoice-amounts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 14px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border-light);
+  border-radius: 13px;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    span {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    strong {
+      font-size: 13px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    &:last-child {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+  }
+}
+
+/* ==================== PAYMENT PROGRESS ==================== */
+
+.gym-invoice-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 10px;
+
+  > span {
+    grid-column: 1 / -1;
+
+    color: var(--text-muted);
+    font-size: 10px;
+  }
+
+  > strong {
+    color: var(--primary-action);
+    font-size: 11px;
+  }
+
+  progress {
+    appearance: none;
+    width: 100%;
+    height: 6px;
+
+    overflow: hidden;
+
+    border: 0;
+    border-radius: 999px;
+
+    background: var(--border);
+
+    &::-webkit-progress-bar {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    &::-webkit-progress-value {
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    &::-moz-progress-bar {
+      background: var(--primary);
+      border-radius: 999px;
+    }
+  }
+}
+
+.gym-invoice-disclaimer {
+  padding: 4px;
+
+  color: var(--text-muted);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@container gym-finance (max-width: 950px) {
+  .gym-invoice-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container gym-finance (max-width: 650px) {
+  .gym-invoice-summary {
+    grid-template-columns: minmax(0, 1fr);
+
+    padding: 16px;
+
+    > div:not(:last-child) {
+      padding: 0 0 12px;
+
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+  }
+
+  .gym-invoices .gym-fin-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@container gym-finance (max-width: 530px) {
+  .gym-invoice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gym-invoice-card {
+    padding: 14px;
+    border-radius: 17px;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 1280px) {
+    .gym-invoice-grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .gym-invoice-grid,
+    .gym-invoice-summary {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gym-invoice-summary > div:not(:last-child) {
+      padding: 0 0 12px;
+
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .gym-invoices .gym-fin-heading {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gym-invoice-card {
+    animation: none;
+    transition: none;
+  }
+}
