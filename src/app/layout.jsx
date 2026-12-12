@@ -1,18 +1,14 @@
-﻿
-import "./globals.scss";
+﻿import "./globals.scss";
 import "@/components/layout/Sidebar.scss";
 
 export const metadata = {
   title: {
-    default: "GYM OS — Intelligent Gym Management",
+    default: "GYM OS - Intelligent Gym Management",
     template: "%s | GYM OS",
   },
-
   description:
-    "Premium gym management software for members, memberships, payments, renewals and business automation.",
-
+    "Intelligent gym management and business automation software.",
   applicationName: "GYM OS",
-
   robots: {
     index: false,
     follow: false,

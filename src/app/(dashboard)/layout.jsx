@@ -1,5 +1,4 @@
-﻿
-import Sidebar from "@/components/layout/Sidebar";
+﻿import Sidebar from "@/components/layout/Sidebar";
 import Header from "@/components/layout/Header";
 import MobileNavigation from "@/components/layout/MobileNavigation";
 
@@ -9,16 +8,15 @@ import "@/components/layout/DashboardLayout.scss";
 export default function DashboardLayout({ children }) {
   return (
     <div className="app-shell">
-      <a
-        href="#main-content"
-        className="gym-skip-link"
-      >
+
+      <a href="#main-content" className="gym-skip-link">
         Skip to main content
       </a>
 
       <Sidebar />
 
       <div className="app-main">
+
         <Header />
 
         <div
@@ -31,8 +29,10 @@ export default function DashboardLayout({ children }) {
           </div>
         </div>
 
-        <MobileNavigation />
       </div>
+
+      <MobileNavigation />
+
     </div>
   );
 }
